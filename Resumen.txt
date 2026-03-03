@@ -1,0 +1,143 @@
+# Batalla Naval
+
+Un juego clásico de Batalla Naval implementado en Python utilizando la biblioteca Pygame. Incluye modos de juego contra la CPU, multijugador local y multijugador en red (LAN), con características adicionales como eventos basados en los Objetivos de Desarrollo Sostenible (ODS) de las Naciones Unidas.
+
+## Características
+
+- **Modos de Juego:**
+  - Contra CPU: Juega contra una inteligencia artificial.
+  - Multijugador Local: Dos jugadores en la misma máquina.
+  - Multijugador LAN: Dos jugadores en diferentes computadoras conectadas por red local.
+
+- **Eventos ODS:** En el modo multijugador, se generan eventos aleatorios con preguntas de trivia relacionadas con los ODS. Respuestas correctas otorgan ventajas, incorrectas penalizaciones.
+
+- **Sistema de Traducciones:** Soporte para español e inglés.
+
+- **Animaciones y Sonidos:** Fondos animados, efectos de sonido y música de fondo para una experiencia inmersiva.
+
+- **Persistencia:** Guarda récords y historial de partidas.
+
+- **Interfaz Gráfica:** Utiliza Pygame para una interfaz visual atractiva con sprites y animaciones.
+
+## Requisitos
+
+- Python 3.6 o superior
+- Pygame
+- Bibliotecas estándar de Python (incluidas en la instalación base)
+
+## Instalación
+
+1. Clona o descarga el repositorio en tu máquina local.
+
+2. Asegúrate de tener Python instalado. Puedes descargarlo desde [python.org](https://www.python.org/).
+
+3. Instala Pygame ejecutando el siguiente comando en la terminal:
+
+   ```
+   pip install pygame
+   ```
+
+4. Ejecuta el juego con:
+
+   ```
+   python main.py
+   ```
+
+## Cómo Jugar
+
+### Objetivo
+Hundir todos los barcos del oponente antes de que él hunda los tuyos. Cada jugador coloca sus barcos en un tablero de 10x10 y luego dispara por turnos.
+
+### Barcos Disponibles
+- Destructor: 4 barcos (1 casilla cada uno)
+- Submarino: 3 barcos (2 casillas cada uno)
+- Acorazado: 2 barcos (3 casillas cada uno)
+- Portaaviones: 1 barco (4 casillas)
+
+### Controles
+
+#### General
+- **Clic Izquierdo:** Colocar barcos / Disparar
+- **R:** Rotar barco durante la colocación
+- **ESPACIO:** Confirmar colocación de barcos / Pasar turno
+- **ESC:** Salir del juego
+
+#### Modo Contra CPU
+- **S:** Mostrar matrices en consola (modo debug)
+- **M:** Cambiar música
+- **I:** Rendirse
+
+#### Multijugador Local y LAN
+- **Clic Izquierdo:** Colocar barcos / Atacar oponente
+- **ESPACIO:** Terminar colocación
+- **ESC:** Salir del juego
+
+### Modos Específicos
+
+#### Contra CPU
+1. Elige "Jugar" > "Contra CPU" en el menú principal.
+2. Coloca tus barcos en el tablero.
+3. Dispara al tablero del CPU.
+4. El CPU responderá automáticamente.
+
+#### Multijugador Local
+1. Elige "Jugar" > "Multiplayer" en el menú principal.
+2. Ingresa los nombres de los jugadores.
+3. Cada jugador coloca sus barcos.
+4. Juega por turnos, disparando al tablero del oponente.
+5. Eventos ODS pueden aparecer al disparar a casillas especiales.
+
+#### Multijugador LAN
+1. Elige "Jugar" > "Partida LAN" en el menú principal.
+2. Selecciona si quieres ser el servidor (host) o cliente.
+3. Si eres cliente, ingresa la IP del servidor.
+4. Sigue los mismos pasos que en multijugador local.
+
+## Estructura del Proyecto
+
+```
+Battleship/
+├── main.py                 # Punto de entrada del juego
+├── menu.py                 # Menú principal
+├── juego.py                # Lógica del modo contra CPU
+├── multiplayer.py          # Lógica del multijugador local
+├── network.py              # Lógica del multijugador LAN
+├── name.py                 # Pantalla para ingresar nombres
+├── Intro.py                # Introducción con logo
+├── tableros.py             # Funciones para manejar tableros
+├── barcos.py               # Funciones para colocar barcos
+├── cpu.py                  # Lógica de la IA del CPU
+├── utilidades.py           # Funciones auxiliares
+├── persistencia.py         # Guardar/cargar récords
+├── animaciones.py          # Manejo de animaciones
+├── traducciones.py         # Sistema de idiomas
+├── lang.txt                # Archivo de idioma actual
+├── highscore.txt           # Récords de puntuación
+├── battleship/             # Recursos gráficos y de sonido
+│   ├── proy/
+│   ├── f/
+│   ├── x/
+│   ├── music/
+│   ├── fear/
+│   └── victory/
+├── Botones/                # Imágenes de botones
+├── eggs/                   # Canciones e Imagenes 
+├── Fondo/                  # Fondos animados
+├── Fuentes/                # Fuentes tipográficas
+├── Imagenes/               # Imágenes generales
+├── Musica/                 # Archivos de música
+├── records/                # Archivos de historial
+│   ├── historial_mj.txt
+│   ├── historial_sj.txt
+│   └── record_multijugador.txt
+├── transicion/             # Imágenes de transición
+└── __pycache__/            # Archivos compilados de Python
+
+#Creditos de Canciones
+-Nintendo company
+
+#Extras
+-Si en el modo contra CPU se presiona la tecla "S", se mostrarán las matrices de ambos jugadores en la consola para facilitar la depuración.
+-Ademas, si despues de posicionar sus barcos presiona simultaneamente las teclas "K" y "N" abrira el apartado de easter eggs, en donde recomendamos presionar:
+      - "R" o "Z" o "P" o "V": Para cambiar de fondo
+      - "H" y "A" y "T": Para autowin

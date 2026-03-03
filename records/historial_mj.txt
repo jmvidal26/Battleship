@@ -1,0 +1,9 @@
+2026-01-08 14:27:23|jj|abandono
+2026-01-08 14:43:08|peru|abandono
+2026-01-08 14:45:40|trump|cancelado
+2026-01-08 14:47:25|vnzl|cancelado
+2026-01-08 14:53:21|fun|cancelado
+2026-01-08 14:53:25|ciona|cancelado
+2026-01-08 14:53:50|ciona|cancelado
+2026-01-14 10:56:29|queso|abandono
+2026-01-14 11:15:42|jj|abandono
